@@ -1,7 +1,8 @@
 name: trad
 description: The ultimate app for climbing in Saxony
-# Attention: Keep the version name (before the +build number) in sync with the
-# 'applicationVersion' constant in crosscuttings/appmeta.dart.
+# Attention: Keep the version always in sync with the following two:
+# - 'applicationVersion' constant in crosscuttings/appmeta.dart
+# - 'version' in main/pubspec.yaml
 version: 0.6.2+2
 repository: https://github.com/Headbucket/trad
 workspace:
