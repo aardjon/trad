@@ -1,9 +1,9 @@
 name: trad
 description: The ultimate app for climbing in Saxony
-# Attention: When incrementing the mobile app version number, please also change the
-# 'applicationVersion' constant in the crosscuttings/appmeta.dart file (both values must always be
-# equal)!
-version: 0.6.2
+# Attention: Keep the version always in sync with the following two:
+# - 'applicationVersion' constant in crosscuttings/appmeta.dart
+# - 'version' in main/pubspec.yaml
+version: 0.6.2+2
 repository: https://github.com/Headbucket/trad
 workspace:
   - adapters

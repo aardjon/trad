@@ -13,12 +13,16 @@ if (localPropertiesFile.exists()) {
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
-    flutterVersionCode = '1'
+    throw new GradleException(
+        "versionCode not found. Add +<build number> to the app version in your pubspec.yaml file."
+    )
 }
 
 def flutterVersionName = localProperties.getProperty('flutter.versionName')
 if (flutterVersionName == null) {
-    flutterVersionName = '1.0'
+    throw new GradleException(
+        "versionName not found. Add the app version to your pubspec.yaml file."
+    )
 }
 
 android {
