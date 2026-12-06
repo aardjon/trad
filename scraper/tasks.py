@@ -34,6 +34,13 @@ def analyze(context: Context) -> None:
         print("*" * 80)
 
     last_failure = None
+
+    print_step("tach")
+    try:
+        lint_tach(context)
+    except UnexpectedExit as e:
+        last_failure = e
+
     print_step("ruff")
     try:
         lint_ruff(context)
@@ -135,6 +142,14 @@ def lint_pylint(context: Context) -> None:
     Run PyLint on all source files.
     """
     context.run("python -m pylint src test/trad test/integration")
+
+
+@task
+def lint_tach(context: Context) -> None:
+    """
+    Run tach on the source tree.
+    """
+    context.run("python -m tach check")
 
 
 @task

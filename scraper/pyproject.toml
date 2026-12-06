@@ -38,10 +38,10 @@ dev = [
   "pandas-stubs",
   "pylint",
   "pylint-pytest",
-  "pylint-restricted-imports",
   "pytest",
   "PyInstaller",
   "ruff",
+  "tach",
   "time-machine",
   "types-beautifulsoup4",
   "types-requests",
@@ -174,9 +174,6 @@ load-plugins = [
   "pylint.extensions.set_membership",
   "pylint.extensions.typing",
   "pylint.extensions.while_used",
-
-  # Plugin to restrict imports: https://github.com/pexip/pylint-restricted-imports
-  "pylint_restricted_imports",
 
   # Plugin to avoid some false positives in test code: https://github.com/reverbc/pylint-pytest
   "pylint_pytest",
@@ -453,9 +450,6 @@ disable = [
 
 enable = [
   "all",
-  # Explicitly enable the rules from the restricted-imports plugin
-  "E6901",
-  "E6902",
 ]
 
 
@@ -465,30 +459,6 @@ enable = [
 # Allow more class attributes than the default 7
 max-attributes=10
 
-[tool.pylint."restricted import"]
-# Configuration of the "pylint_restricted_imports" plugin
-
-# Check restricted imports recursively
-restricted-import-recurse=true
-
-# Colon/semicolon-delimited sets of names that determine what modules are
-# not allowed to be imported from another module
-# "trad.a:trad.r1;trad.r2" means: trad.a must neither import trad.r1 nor trad.r2"
-restricted-imports=[
-  # Restrictions derived from the Clean Architecture Pattern:
-  "trad.kernel:trad.application;trad.infrastructure;trad.main",
-  "trad.application:trad.infrastructure;trad.main",
-  "trad.infrastructure:trad.main",
-
-  # Restrictions derived from the Pipes-and-Filters Pattern:
-  "trad.application.filters:trad.application.pipes",
-  "trad.application.filters.sink:trad.application.filters.source;trad.application.filters.regular",
-  "trad.application.filters.source:trad.application.filters.sink;trad.application.filters.regular",
-  "trad.application.filters.regular:trad.application.filters.source;trad.application.filters.sink",
-  "trad.application.filters.source.osm:trad.application.filters.source.teufelsturm",
-  "trad.application.filters.source.teufelsturm:trad.application.filters.source.osm",
-  "trad.application.pipes:trad.application.filters",
-]
 
 [tool.pylint.broad_try_clause]
 # Allow more than one statements within a try: block because this can sometimes make the code more

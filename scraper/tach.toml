@@ -1,0 +1,96 @@
+exact=true
+forbid_circular_dependencies=true
+
+interfaces = []
+exclude = [
+    "**/*__pycache__",
+    "**/*egg-info",
+    "**/docs",
+    "**/tests",
+    "**/venv",
+]
+source_roots = [
+    "src",
+]
+
+layers = []
+
+
+# # # Restrictions derived from the Clean Architecture Pattern # # #
+
+[[modules ]]
+path="scraper"
+depends_on = ["trad.main"]
+
+
+[[modules ]]
+path = "trad.main"
+depends_on = [
+  "trad.kernel",
+  "trad.application.**",
+  "trad.infrastructure",
+]
+
+[[modules ]]
+path = "trad.infrastructure"
+depends_on = [
+  "trad.kernel",
+  "trad.application",
+]
+
+[[modules ]]
+path = "trad.kernel"
+depends_on = [
+]
+
+[[modules ]]
+path = "trad.application"
+depends_on = [
+  "trad.kernel",
+]
+
+
+# # # Restrictions derived from the Pipes-and-Filters Pattern # # #
+
+# pipes and filters must not depend on each other
+
+[[modules ]]
+path = "trad.application.filters"
+cannot_depend_on=[
+    "trad.application.pipes",
+]
+depends_on = ["trad.application", "trad.kernel", "trad.application.filters.source", "trad.application.filters.sink", "trad.application.filters.regular"]
+
+[[modules ]]
+path = "trad.application.pipes"
+cannot_depend_on=[
+    "trad.application.filters",
+]
+depends_on = ["trad.kernel"]
+
+
+# Filters of different categories must not depend on each other (general rule)
+
+[[modules ]]
+path = "trad.application.filters.source"
+cannot_depend_on=[
+    "trad.application.filters.regular",
+    "trad.application.filters.sink",
+]
+#depends_on = ["trad.kernel", "trad.application.filters", "trad.application"]
+
+[[modules ]]
+path = "trad.application.filters.regular"
+cannot_depend_on=[
+    "trad.application.filters.source",
+    "trad.application.filters.sink",
+]
+#depends_on = ["trad.kernel"]
+
+[[modules ]]
+path = "trad.application.filters.sink"
+cannot_depend_on=[
+    "trad.application.filters.source",
+    "trad.application.filters.regular",
+]
+#depends_on = ["trad.application.filters", "trad.kernel", "trad.application"]
