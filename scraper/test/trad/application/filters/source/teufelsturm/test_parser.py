@@ -2,7 +2,7 @@
 Unit tests for the trad.application.filters.source.teufelsturm.parser module.
 """
 
-import datetime
+import datetime as dt
 from pathlib import Path
 from typing import Final
 from zoneinfo import ZoneInfo
@@ -87,7 +87,7 @@ def test_parse_post() -> None:
     user_column_content = posts_test_dict[0][raw_data_index]
     expected_result_post = Post(
         user_name=user_column_content.split("|", maxsplit=1)[0],
-        post_date=datetime.datetime.strptime(
+        post_date=dt.datetime.strptime(
             user_column_content.rsplit("|", maxsplit=1)[-1],
             "%d.%m.%Y %H:%M",
         ).replace(tzinfo=timezone_berlin),
@@ -106,7 +106,7 @@ def test_parse_posts() -> None:
     expected_results = [
         Post(
             user_name=posts_test_dict[0][i].split("|")[0],
-            post_date=datetime.datetime.strptime(
+            post_date=dt.datetime.strptime(
                 posts_test_dict[0][i].split("|")[-1], "%d.%m.%Y %H:%M"
             ).replace(tzinfo=timezone_berlin),
             comment=posts_test_dict[1][i],

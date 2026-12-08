@@ -4,7 +4,7 @@ infrastructure. This is testing the creation of a real database (no mocking) and
 slower than other tests.
 """
 
-import datetime
+import datetime as dt
 from pathlib import Path
 from sqlite3 import connect
 from typing import Final
@@ -21,9 +21,7 @@ from trad.kernel.entities.geotypes import GeoPosition
 from trad.kernel.entities.ranked import RankedValue
 from trad.kernel.entities.routedata import Post, Route, RouteDirections, RouteRating, Summit
 
-DB_FILE_NAME: Final = (
-    f"routedb_v1-{datetime.datetime.now(tz=datetime.UTC).strftime('%Y-%m-%d')}.sqlite"
-)
+DB_FILE_NAME: Final = f"routedb_v1-{dt.datetime.now(tz=dt.UTC).strftime('%Y-%m-%d')}.sqlite"
 
 
 def test_schema_v1_db_creation(tmp_path: Path) -> None:
@@ -32,7 +30,7 @@ def test_schema_v1_db_creation(tmp_path: Path) -> None:
      - A summit, a route and a post are added
      - The correct amount of indices is created
     """
-    post_date: Final = datetime.datetime.now(tz=datetime.UTC)
+    post_date: Final = dt.datetime.now(tz=dt.UTC)
     post_rating: Final = 2
     expected_index_count: Final = (
         # There should be user-defined indices on the following tables:
@@ -106,7 +104,7 @@ def test_schema_v1_db_creation(tmp_path: Path) -> None:
     assert len(result_set) == 1
     assert result_set[0][0] == "John Doe"
     assert result_set[0][1] == "This is great!"
-    assert datetime.datetime.fromisoformat(result_set[0][2]) == post_date
+    assert dt.datetime.fromisoformat(result_set[0][2]) == post_date
     assert result_set[0][3] == post_rating
 
     # Ensure that all indices have been created (ignoring the "autoindex" ones)
@@ -151,8 +149,8 @@ def test_schema_v1_metadata_creation(tmp_path: Path) -> None:
     # Compare the creation time. Since the test takes a small amount of time, we cannot simply check
     # for equality. Instead, check that the time difference is not too big instead, assuming that
     # the test never needs more than a few seconds to run.
-    current_time: Final = datetime.datetime.now(tz=datetime.UTC)
-    compile_time = datetime.datetime.fromisoformat(result_set[0][2])
+    current_time: Final = dt.datetime.now(tz=dt.UTC)
+    compile_time = dt.datetime.fromisoformat(result_set[0][2])
     max_allowed_difference: Final = 30
     assert (current_time - compile_time).total_seconds() < max_allowed_difference
 
