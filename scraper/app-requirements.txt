@@ -10,17 +10,17 @@ beautifulsoup4==4.15.0
     # via
     #   pandas
     #   trad_scraper (pyproject.toml)
-certifi==2026.7.22
+certifi==2026.11.20
     # via requests
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 html5lib==1.1
     # via pandas
-idna==3.20
+idna==3.21
     # via requests
 lidipy==0.3.2
     # via trad_scraper (pyproject.toml)
-lxml==6.1.3
+lxml==6.2.1
     # via pandas
 numpy==2.3.5
     # via
@@ -28,21 +28,19 @@ numpy==2.3.5
     #   trad_scraper (pyproject.toml)
 pandas==2.3.3
     # via trad_scraper (pyproject.toml)
-pydantic==2.13.5
+pydantic==2.14.4
     # via trad_scraper (pyproject.toml)
-pydantic-core==2.46.5
+pydantic-core==2.50.5
     # via pydantic
-python-dateutil==2.9.0.post0
+python-dateutil==4.0.0
     # via pandas
-pytz==2026.4
+pytz==2026.6
     # via pandas
 requests==2.34.2
     # via trad_scraper (pyproject.toml)
 six==1.17.0
-    # via
-    #   html5lib
-    #   python-dateutil
-soupsieve==2.10
+    # via html5lib
+soupsieve==4.1.4
     # via beautifulsoup4
 typing-extensions==4.16.0
     # via
@@ -50,10 +48,12 @@ typing-extensions==4.16.0
     #   pydantic
     #   pydantic-core
     #   typing-inspection
-typing-inspection==0.4.4
+typing-inspection==0.4.5
     # via pydantic
-tzdata==2026.4
-    # via pandas
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
 urllib3==2.8.0
     # via requests
 webencodings==0.6.1

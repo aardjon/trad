@@ -2,7 +2,7 @@
 Filter implementation writing a route database with schema version 1.
 """
 
-import datetime
+import datetime as dt
 from collections.abc import Collection
 from logging import getLogger
 from pathlib import Path
@@ -47,7 +47,7 @@ class DbSchemaV1Filter(SinkFilter):
         the given [output_directory], using the provided [database_boundary].
         """
         super().__init__()
-        self.__creation_time = datetime.datetime.now(tz=datetime.UTC)
+        self.__creation_time = dt.datetime.now(tz=dt.UTC)
         """
         Database creation time, to make sure the same is used in all places.
         """
@@ -396,7 +396,7 @@ class DbSchemaV1Filter(SinkFilter):
                 route_name,
                 post.user_name,
                 post.comment,
-                post.post_date.astimezone(datetime.UTC).isoformat(),
+                post.post_date.astimezone(dt.UTC).isoformat(),
                 post.rating,
                 post.source_label,
             ],

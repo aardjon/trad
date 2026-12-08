@@ -38,7 +38,7 @@ dev = [
   "pandas-stubs",
   "pylint",
   "pylint-pytest",
-  "pytest",
+  "pytest<9.2",  # Need pylint-pytest 2.0 to support newer pytest versions (https://github.com/pylint-dev/pylint-pytest/issues/163)
   "PyInstaller",
   "ruff",
   "tach",
@@ -54,6 +54,10 @@ Home = "https://github.com/Headbucket/trad"
 
 [console_scripts]
 scraper = "trad.main.main"
+
+
+[tool.pytest]
+addopts = ["-p", "no:tach"]
 
 
 [tool.coverage.run]
