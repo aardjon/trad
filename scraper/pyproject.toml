@@ -56,6 +56,10 @@ Home = "https://github.com/Headbucket/trad"
 scraper = "trad.main.main"
 
 
+[tool.pytest]
+addopts = ["-p", "no:tach"]
+
+
 [tool.coverage.run]
 dynamic_context = "test_function"
 omit = [
