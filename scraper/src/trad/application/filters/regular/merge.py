@@ -3,6 +3,7 @@ Provides the functionality of merging different data objects (e.g. from differen
 actually describe the same physical entity into a single one.
 """
 
+import re
 import string
 from abc import ABC, abstractmethod
 from contextlib import suppress
@@ -341,6 +342,11 @@ class _RouteMerger(_EntityMerger[_RouteRelatedData]):
 
         # Lower-case the whole string
         normalized_name = normalized_name.lower()
+
+        # Keep the direct variant distinct, regardless of word order or grammatical gender.
+        normalized_name = re.sub(
+            r"\bdir\.(?!\w)|\bdirekt(?:e|er|es|em|en)\b", "direkt", normalized_name
+        )
 
         # Replace umlauts (do it after the abbreviation replacement on purpose, to also support
         # combinations like "Südwand"/"S-Wand")

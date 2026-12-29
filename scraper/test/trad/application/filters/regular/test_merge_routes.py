@@ -327,6 +327,8 @@ def test_dont_merge_routes_of_different_summits() -> None:
             True,
             id="Name Normalization: Punctuation",
         ),
+        pytest.param(Route("Nordweg"), Route("Dir. Nordweg"), False, id="Direct variant"),
+        pytest.param(Route("Zu dir"), Route("Zu direkt"), False, id="Unabbreviated pronoun"),
     ]
     + [
         pytest.param(
@@ -337,6 +339,10 @@ def test_dont_merge_routes_of_different_summits() -> None:
         )
         for abbr, fullname in (
             ("AW", "Alter Weg"),
+            ("Dir. Nordostweg", "Direkter Nordostweg"),
+            ("Dir. Südwand", "Direkte Südwand"),
+            ("dir. Talweg", "Talweg direkt"),
+            ("Dir. Dach", "Direktes Dach"),
             ("NO-Kante", "Nordostkante"),
             ("NW-Wand", "Nordwestwand"),
             ("SO-Weg", "Südostweg"),
@@ -408,7 +414,7 @@ def test_merge_routes_equality_check(
     # Make sure that the resulting routes are as expected
     output_summit_id = output_summit_data[0][0]
     output_routes = [route for _id, route in output_pipe.iter_routes_of_summit(output_summit_id)]
-    assert len(output_routes) == 1 if expect_merge else 2
+    assert len(output_routes) == (1 if expect_merge else 2)
 
 
 @pytest.mark.parametrize(
